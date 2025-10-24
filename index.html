@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RFID 거즈 계수 시스템 성과 발표</title>
+    <style>
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            overflow: hidden;
+        }
+        
+        .presentation {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .slide {
+            width: 90%;
+            max-width: 1200px;
+            height: 85vh;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 60px;
+            display: none;
+            animation: slideIn 0.5s ease-out;
+        }
+        
+        .slide.active {
+            display: block;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        h1 {
+            color: #2c3e50;
+            font-size: 48px;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 20px;
+        }
+        
+        h2 {
+            color: #34495e;
+            font-size: 36px;
+            margin: 30px 0;
+        }
+        
+        h3 {
+            color: #7f8c8d;
+            font-size: 24px;
+            margin: 20px 0;
+        }
+        
+        .title-slide {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .title-slide h1 {
+            font-size: 56px;
+            border: none;
+            margin-bottom: 20px;
+        }
+        
+        .title-slide .subtitle {
+            font-size: 32px;
+            color: #7f8c8d;
+            margin: 20px 0;
+        }
+        
+        .title-slide .presenter {
+            font-size: 24px;
+            color: #95a5a6;
+            margin-top: 40px;
+        }
+        
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 40px;
+        }
+        
+        .feature-box {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 40px 0;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .stat-number {
+            font-size: 48px;
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        .stat-label {
+            font-size: 18px;
+            color: #7f8c8d;
+            margin-top: 10px;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 30px;
+            background: #ecf0f1;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 15px;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+        
+        .timeline-item {
+            display: flex;
+            margin: 20px 0;
+            align-items: center;
+        }
+        
+        .timeline-dot {
+            width: 20px;
+            height: 20px;
+            background: #667eea;
+            border-radius: 50%;
+            margin-right: 20px;
+        }
+        
+        .timeline-content {
+            flex: 1;
+        }
+        
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+        }
+        
+        .comparison-table th {
+            background: #667eea;
+            color: white;
+            padding: 15px;
+            text-align: left;
+        }
+        
+        .comparison-table td {
+            padding: 15px;
+            border-bottom: 1px solid #ecf0f1;
+        }
+        
+        .comparison-table tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .highlight {
+            background: #fff3cd;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #ffc107;
+            margin: 20px 0;
+        }
+        
+        .tech-specs {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .spec-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .spec-value {
+            font-size: 32px;
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        .spec-name {
+            font-size: 14px;
+            color: #7f8c8d;
+            margin-top: 10px;
+        }
+        
+        .navigation {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 1000;
+        }
+        
+        .nav-btn {
+            padding: 10px 30px;
+            background: white;
+            border: 2px solid #667eea;
+            border-radius: 25px;
+            color: #667eea;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .nav-btn:hover {
+            background: #667eea;
+            color: white;
+        }
+        
+        .slide-number {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            color: #95a5a6;
+            font-size: 18px;
+        }
+        
+        ul {
+            line-height: 1.8;
+            color: #2c3e50;
+            font-size: 18px;
+        }
+        
+        li {
+            margin: 10px 0;
+        }
+        
+        .future-tech {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+        }
+        
+        .achievement-badge {
+            display: inline-block;
+            background: #28a745;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            margin: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation">
+        <!-- Slide 1: Title -->
+        <div class="slide active">
+            <div class="title-slide">
+                <h1>RFID 기술을 활용한<br>스마트 수술용 거즈 계수시스템</h1>
+                <div class="subtitle">세계 최초 무선 복강경 RFID 거즈 추적 시스템 개발</div>
+                <div class="presenter">메디템 주식회사 | 2024 병원-제조기업 연계형 사업</div>
+            </div>
+            <div class="slide-number">1 / 10</div>
+        </div>
+        
+        <!-- Slide 2: 개발 배경 -->
+        <div class="slide">
+            <h1>개발 배경 및 필요성</h1>
+            <div class="content-grid">
+                <div class="feature-box">
+                    <h3>🏥 현재 문제점</h3>
+                    <ul>
+                        <li>매년 거즈 잔류 의료사고 발생</li>
+                        <li>수기 카운팅의 한계와 오류</li>
+                        <li>X-ray 촬영으로 인한 방사선 피폭</li>
+                        <li>수술 지연 및 2차 감염 위험</li>
+                    </ul>
+                </div>
+                <div class="feature-box">
+                    <h3>💡 해결 방안</h3>
+                    <ul>
+                        <li>RFID 기술 기반 자동 카운팅</li>
+                        <li>실시간 체내/체외 추적</li>
+                        <li>무선 시스템으로 편의성 극대화</li>
+                        <li>99.7% 이상의 인식 정확도</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="highlight">
+                <strong>핵심 목표:</strong> 수술 중 거즈 잔류 사고 ZERO화를 통한 환자 안전 확보
+            </div>
+            <div class="slide-number">2 / 10</div>
+        </div>
+        
+        <!-- Slide 3: 기술 개요 -->
+        <div class="slide">
+            <h1>핵심 기술 개요</h1>
+            <div class="tech-specs">
+                <div class="spec-card">
+                    <div class="spec-value">125kHz</div>
+                    <div class="spec-name">RFID 주파수</div>
+                </div>
+                <div class="spec-card">
+                    <div class="spec-value">2채널</div>
+                    <div class="spec-name">안테나 시스템</div>
+                </div>
+                <div class="spec-card">
+                    <div class="spec-value">99.7%</div>
+                    <div class="spec-name">인식 정확도</div>
+                </div>
+                <div class="spec-card">
+                    <div class="spec-value">&lt;1초</div>
+                    <div class="spec-name">응답 속도</div>
+                </div>
+                <div class="spec-card">
+                    <div class="spec-value">무선</div>
+                    <div class="spec-name">연결 방식</div>
+                </div>
+                <div class="spec-card">
+                    <div class="spec-value">IN/OUT</div>
+                    <div class="spec-name">방향 감지</div>
+                </div>
+            </div>
+            <div class="feature-box">
+                <h3>🔬 세계 최초 기술</h3>
+                <ul>
+                    <li>복강경 수술 포트와 RFID 리더 일체형 설계</li>
+                    <li>2채널 안테나로 거즈 이동 방향 실시간 감지</li>
+                    <li>체내 잔존 거즈 직접 탐색 가능</li>
+                </ul>
+            </div>
+            <div class="slide-number">3 / 10</div>
+        </div>
+        
+        <!-- Slide 4: 개발 성과 -->
+        <div class="slide">
+            <h1>주요 개발 성과</h1>
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-number">3개</div>
+                    <div class="stat-label">시제품 완성</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">2건</div>
+                    <div class="stat-label">특허 출원</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">99.7%</div>
+                    <div class="stat-label">인식률 달성</div>
+                </div>
+            </div>
+            <div class="content-grid">
+                <div>
+                    <h3>📦 완성된 시제품</h3>
+                    <ul>
+                        <li>RFID 태그 내장 거즈</li>
+                        <li>검출기 일체형 복강경 수술포트</li>
+                        <li>휴대용 거즈 검출기</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>✅ 검증 완료</h3>
+                    <ul>
+                        <li>복강 모형 시뮬레이션 (ex-vivo)</li>
+                        <li>동물 실험 검증 (in-vivo)</li>
+                        <li>실제 수술 환경 테스트</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="slide-number">4 / 10</div>
+        </div>
+        
+        <!-- Slide 5: 1세대 vs 2세대 -->
+        <div class="slide">
+            <h1>기술 진화: 1세대 → 2세대</h1>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>구분</th>
+                        <th>1세대 (현재)</th>
+                        <th>2세대 (개발중)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>거즈 태그</strong></td>
+                        <td>단일 태그</td>
+                        <td>이중 태그 (위상 배열)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>위상차</strong></td>
+                        <td>-</td>
+                        <td>80-90° 위상차 활용</td>
+                    </tr>
+                    <tr>
+                        <td><strong>방향 감지</strong></td>
+                        <td>2채널 순차 감지</td>
+                        <td>3중 검증 알고리즘</td>
+                    </tr>
+                    <tr>
+                        <td><strong>노이즈 대응</strong></td>
+                        <td>기본 차폐</td>
+                        <td>LMS 적응형 필터</td>
+                    </tr>
+                    <tr>
+                        <td><strong>정확도</strong></td>
+                        <td>99.7%</td>
+                        <td>99.9% 이상 (목표)</td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="future-tech">
+                <h3>🚀 2세대 핵심 혁신</h3>
+                <p>위상 배열 기술과 AI 기반 패턴 인식을 통한 세계 최고 수준의 거즈 추적 시스템</p>
+            </div>
+            <div class="slide-number">5 / 10</div>
+        </div>
+        
+        <!-- Slide 6: 특허 포트폴리오 -->
+        <div class="slide">
+            <h1>지식재산권 전략</h1>
+            <div class="content-grid">
+                <div class="feature-box">
+                    <h3>📋 출원 완료 (2건)</h3>
+                    <ul>
+                        <li>2채널 RFID 신호처리 거즈 카운팅 시스템</li>
+                        <li>검출기 일체형 복강경 수술포트</li>
+                    </ul>
+                </div>
+                <div class="feature-box">
+                    <h3>📝 출원 예정 (3건)</h3>
+                    <ul>
+                        <li>위상 배열 RFID 거즈</li>
+                        <li>3중 검증 방향 감지 방법</li>
+                        <li>적응형 노이즈 대응 시스템</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="highlight">
+                <strong>특허 전략:</strong> 하드웨어(거즈, 캐뉼라) + 소프트웨어(알고리즘) 통합 보호로 기술 장벽 구축
+            </div>
+            <div class="achievement-badge">국내 특허</div>
+            <div class="achievement-badge">PCT 출원 예정</div>
+            <div class="achievement-badge">미국/유럽 진출</div>
+            <div class="slide-number">6 / 10</div>
+        </div>
+        
+        <!-- Slide 7: 사업화 로드맵 -->
+        <div class="slide">
+            <h1>사업화 로드맵</h1>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>2026년 상반기</h3>
+                        <p>• RFID 태그 거즈 상용품 개발<br>
+                           • 검출기 일체형 포트 고도화<br>
+                           • 의료기기 인증 준비</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>2026년 하반기</h3>
+                        <p>• 2세대 위상 배열 거즈 프로토타입<br>
+                           • 3중 검증 알고리즘 구현<br>
+                           • 임상 시험 착수</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>2027년</h3>
+                        <p>• 의료기기 등록 완료<br>
+                           • 제품 출시 및 판매 개시<br>
+                           • 병원 현장 적용</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>2028년</h3>
+                        <p>• 2세대 시스템 상용화<br>
+                           • 해외 인증 (FDA, CE)<br>
+                           • 글로벌 시장 진출</p>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">7 / 10</div>
+        </div>
+        
+        <!-- Slide 9: 기대 효과 -->
+        <div class="slide">
+            <h1>기대 효과</h1>
+            <div class="content-grid">
+                <div class="feature-box">
+                    <h3>🏥 의료 현장</h3>
+                    <ul>
+                        <li>거즈 잔류 사고 Zero화</li>
+                        <li>수술 시간 단축 (평균 10분)</li>
+                        <li>의료진 업무 부담 경감</li>
+                        <li>환자 안전성 극대화</li>
+                    </ul>
+                </div>
+                <div class="feature-box">
+                    <h3>💰 경제적 효과</h3>
+                    <ul>
+                        <li>의료 사고 비용 절감</li>
+                        <li>X-ray 촬영 감소</li>
+                        <li>수술실 회전율 향상</li>
+                        <li>병원 경쟁력 강화</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="highlight">
+                <h3>🌍 사회적 가치</h3>
+                <p>• 국민 의료 안전 향상<br>
+                   • K-의료기기 글로벌 경쟁력 확보<br>
+                   • 스마트 수술실 생태계 구축 기여</p>
+            </div>
+            <div class="slide-number">9 / 10</div>
+        </div>
+        
+        <!-- Slide 10: 결론 -->
+        <div class="slide">
+            <div class="title-slide">
+                <h1>결론 및 향후 계획</h1>
+                <div class="future-tech" style="margin: 40px 0; padding: 40px;">
+                    <h2 style="color: white;">세계 최초 무선 RFID 거즈 계수 시스템</h2>
+                    <p style="font-size: 20px; margin: 20px 0;">
+                        1세대 시스템 개발 완료 → 2세대 고도화 진행중
+                    </p>
+                </div>
+                <div class="content-grid" style="margin-top: 40px;">
+                    <div>
+                        <h3>✅ 달성 성과</h3>
+                        <ul style="text-align: left;">
+                            <li>시제품 3종 개발 완료</li>
+                            <li>특허 2건 출원</li>
+                            <li>인식률 99.7% 달성</li>
+                            <li>동물실험 검증 완료</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>🎯 향후 목표</h3>
+                        <ul style="text-align: left;">
+                            <li>2025년 상용화</li>
+                            <li>위상 배열 기술 적용</li>
+                            <li>AI 알고리즘 통합</li>
+                            <li>글로벌 시장 진출</li>
+                        </ul>
+                    </div>
+                </div>
+                <h2 style="color: #667eea; margin-top: 40px;">감사합니다</h2>
+            </div>
+            <div class="slide-number">10 / 10</div>
+        </div>
+    </div>
+    
+    <div class="navigation">
+        <button class="nav-btn" onclick="previousSlide()">이전</button>
+        <button class="nav-btn" onclick="nextSlide()">다음</button>
+    </div>
+    
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 9;
+        
+        function showSlide(n) {
+            const slides = document.getElementsByClassName('slide');
+            
+            if (n > totalSlides) currentSlide = 1;
+            if (n < 1) currentSlide = totalSlides;
+            
+            for (let i = 0; i < slides.length; i++) {
+                slides[i].classList.remove('active');
+            }
+            
+            slides[currentSlide - 1].classList.add('active');
+        }
+        
+        function nextSlide() {
+            currentSlide++;
+            showSlide(currentSlide);
+        }
+        
+        function previousSlide() {
+            currentSlide--;
+            showSlide(currentSlide);
+        }
+        
+        // 키보드 네비게이션
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') previousSlide();
+        });
+    </script>
+</body>
+</html>
